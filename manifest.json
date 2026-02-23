@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard Pro",
+  "version": "1.0",
+  "description": "Professional AI-based phishing detection system with extremely low false positives.",
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "webRequest",
+    "declarativeNetRequest",
+    "activeTab"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "enhanced_background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["heuristics.js", "contentScript.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://mail.google.com/*", "*://outlook.live.com/*", "*://outlook.office.com/*", "*://*.yahoo.com/*"],
+      "js": ["heuristics.js", "emailScanner.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "PhishGuard Pro",
+    "default_popup": "enhanced_options.html"
+  },
+  "options_page": "enhanced_options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["enhanced_warning.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

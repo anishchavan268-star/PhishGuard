@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Improved PhishGuard Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #555;
+        }
+        a {
+            display: inline-block;
+            margin: 5px 0;
+            padding: 8px 12px;
+            background-color: #e0e0e0;
+            text-decoration: none;
+            color: #333;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        a:hover {
+            background-color: #d0d0d0;
+        }
+        .safe-links a {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .safe-links a:hover {
+            background-color: #c3e6cb;
+        }
+        .suspicious-links a {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .suspicious-links a:hover {
+            background-color: #ffeaa7;
+        }
+        .phishing-links a {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .phishing-links a:hover {
+            background-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Improved PhishGuard Test</h1>
+        <p>This page tests the improved PhishGuard extension with better scoring and safe domain handling.</p>
+        
+        <div class="test-section safe-links">
+            <h3>Safe Links (Should NOT Trigger Warning)</h3>
+            <p>These links should be allowed because they're in the safe domains list:</p>
+            <a href="https://google.com">Google</a>
+            <a href="https://youtube.com">YouTube</a>
+            <a href="https://github.com">GitHub</a>
+            <a href="https://microsoft.com">Microsoft</a>
+            <a href="https://apple.com">Apple</a>
+            <a href="https://subdomain.google.com">Subdomain Google</a>
+        </div>
+        
+        <div class="test-section suspicious-links">
+            <h3>Suspicious but Not Clearly Phishing Links</h3>
+            <p>These links might trigger warnings with low scores but shouldn't be blocked:</p>
+            <a href="https://accounts.google.com">Google Accounts</a>
+            <a href="https://login.microsoft.com">Microsoft Login</a>
+            <a href="https://signin.ebay.com">eBay Signin</a>
+            <a href="https://secure.paypal.com">Secure PayPal</a>
+        </div>
+        
+        <div class="test-section phishing-links">
+            <h3>Clearly Phishing Links (Should Trigger Warning)</h3>
+            <p>These links should be blocked due to high phishing scores:</p>
+            <a href="https://example.lhr.life">Malicious .lhr.life Domain</a>
+            <a href="http://192.168.1.1/login">IP Address URL</a>
+            <a href="https://bit.ly/suspicious">Shortened Suspicious Link</a>
+            <a href="http://www.google.com@evil.com">URL with @ Symbol</a>
+            <a href="https://a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6.example.com/very/long/path/with/many/segments/that/might/be/suspicious">Very Long URL with Many Segments</a>
+            <a href="https://login-bankofamerica.com">Domain Mimicking Bank</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test Scoring System</h3>
+            <p>Try these links to see how the scoring system works:</p>
+            <a href="http://example.com">HTTP Link (Score +40)</a>
+            <a href="https://example.com@evil.com">Link with @ (Score +30)</a>
+            <a href="https://very-long-domain-name-with-many-subdomains.example.com">Many Subdomains (Score +20)</a>
+            <a href="https://example.com/very/long/url/with/many/segments/that/exceed/seventy/five/characters">Long URL (Score +10)</a>
+            <a href="https://example.com/login">URL with Suspicious Keyword (Score +25)</a>
+        </div>
+    </div>
+</body>
+</html>

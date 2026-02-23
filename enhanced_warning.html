@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PhishGuard Advanced Warning</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fef6f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 700px;
+      width: 95%;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 30px;
+      text-align: center;
+      border: 2px solid #ffcccc;
+    }
+    .warning-icon {
+      font-size: 48px;
+      color: #e74c3c;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #e74c3c;
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .confidence-meter {
+      width: 100%;
+      height: 20px;
+      background-color: #f0f0f0;
+      border-radius: 10px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .confidence-level {
+      height: 100%;
+      background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    .confidence-text {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .url-display {
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 14px;
+      text-align: left;
+    }
+    .analysis-details {
+      background-color: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: left;
+      border-radius: 0 6px 6px 0;
+    }
+    .analysis-details h3 {
+      margin-top: 0;
+      color: #856404;
+    }
+    .analysis-details ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+    .analysis-details li {
+      margin-bottom: 8px;
+    }
+    .detailed-analysis {
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    .detailed-analysis h3 {
+      margin-top: 0;
+      color: #343a40;
+    }
+    .detail-item {
+      margin-bottom: 10px;
+      padding: 8px;
+      background-color: white;
+      border-radius: 4px;
+      border-left: 3px solid #3498db;
+    }
+    .detail-item .label {
+      font-weight: bold;
+      color: #343a40;
+    }
+    .detail-item .value {
+      float: right;
+      color: #6c757d;
+    }
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-width: 150px;
+    }
+    .btn-primary {
+      background-color: #e74c3c;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #c0392b;
+    }
+    .btn-secondary {
+      background-color: #3498db;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background-color: #2980b9;
+    }
+    .btn-success {
+      background-color: #27ae60;
+      color: white;
+    }
+    .btn-success:hover {
+      background-color: #219653;
+    }
+    .btn-info {
+      background-color: #9b59b6;
+      color: white;
+    }
+    .btn-info:hover {
+      background-color: #8e44ad;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #6c757d;
+    }
+    .feedback {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e8f4f8;
+      border-radius: 6px;
+      border-left: 4px solid #3498db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="warning-icon">⚠️</div>
+    <h1>Potentially Malicious Website Detected</h1>
+    <p>The site you are trying to visit has been flagged as potentially dangerous by PhishGuard.</p>
+    
+    <div class="confidence-text" id="confidence-text">Risk Level: Low (20% confidence)</div>
+    <div class="confidence-meter">
+      <div class="confidence-level" id="confidence-level" style="width: 20%"></div>
+    </div>
+    
+    <div class="url-display" id="target-url">
+      Loading...
+    </div>
+    
+    <div class="analysis-details">
+      <h3>Analysis Summary:</h3>
+      <ul id="reasons-list">
+        <li>Loading analysis...</li>
+      </ul>
+    </div>
+    
+    <div class="detailed-analysis">
+      <h3>Detailed Analysis:</h3>
+      <div class="detail-item">
+        <span class="label">Detection Method:</span>
+        <span class="value" id="detection-method">Heuristics</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Heuristic Score:</span>
+        <span class="value" id="heuristic-score">N/A</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">Certificate Status:</span>
+        <span class="value" id="certificate-status">N/A</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">VirusTotal Results:</span>
+        <span class="value" id="virustotal-results">N/A</span>
+      </div>
+    </div>
+    
+    <div class="buttons">
+      <button class="btn btn-primary" id="proceed-btn">Proceed Anyway (Not Recommended)</button>
+      <button class="btn btn-secondary" id="back-btn">Go Back to Safety</button>
+      <button class="btn btn-info" id="more-info-btn">More Information</button>
+    </div>
+    
+    <div class="feedback">
+      <p>If you believe this website is safe, please help us improve by reporting it:</p>
+      <button class="btn btn-success" id="report-safe-btn">Report as Safe</button>
+    </div>
+    
+    <div class="footer">
+      PhishGuard protects you from phishing and malicious websites
+    </div>
+  </div>
+
+  <script src="enhanced_warning.js"></script>
+</body>
+</html>

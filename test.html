@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <title>PhishGuard Test Page</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      h1 {
+        color: #333;
+        margin-top: 0;
+      }
+      .link-group {
+        margin-bottom: 20px;
+        padding: 15px;
+        border-radius: 6px;
+        background-color: #f9f9f9;
+      }
+      .link-group h3 {
+        margin-top: 0;
+        color: #555;
+      }
+      a {
+        display: inline-block;
+        margin: 5px 0;
+        padding: 8px 12px;
+        background-color: #e0e0e0;
+        text-decoration: none;
+        color: #333;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+      a:hover {
+        background-color: #d0d0d0;
+      }
+      .dynamic-links button {
+        padding: 8px 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .dynamic-links button:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>PhishGuard Test Page</h1>
+      
+      <div class="link-group">
+        <h3>Suspicious Links (Should Trigger Warning)</h3>
+        <a href="http://example.com">HTTP example (should flag)</a><br/>
+        <a href="http://www.google.com@evil.com">HTTP At-symbol example (should flag)</a><br/>
+        <a href="https://www.google.com@evil.com">HTTPS At-symbol example (should flag)</a><br/>
+        <a href="http://192.168.1.1/login">IP address example (should flag)</a><br/>
+        <a href="http://long-url-with-high-entropy-example-xk39dmn2qp0vz4jfvnslakdjfnvlaksdjfvlaksdjfvlaksdj.com/path">Long URL with high entropy (should flag)</a><br/>
+        <a href="http://bit.ly/suspicious">URL shortener (should flag)</a><br/>
+        <a href="https://pаypаl.com">Homograph attack (should flag)</a><br/>
+        <a href="https://subdomain.example.malicious-site.com">Many subdomains (should flag)</a><br/>
+        <a href="https://paypa1-login.com">Anchor text mismatch (should flag)</a> PayPal Login<br/>
+        <a href="https://1d4898d8d642df.lhr.life">Suspicious hex subdomain (should flag)</a><br/>
+        <a href="https://get-unlimited-followers-for-instagram@1d4898d8d642df.lhr.life">Masked URL with @ symbol (should flag)</a><br/>
+        <a href="https://23dedc7dbff95ec076227bf696b18656.serveo.net">Another suspicious hex subdomain (should flag)</a><br/>
+        <a href="https://get-unlimited-followers-for-instagram@23dedc7dbff95ec076227bf696b18656.serveo.net">Another masked URL (should flag)</a><br/>
+        <a href="https://a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6.example.com">Very long hex-like subdomain (should flag)</a><br/>
+        <a href="https://blocked.lhr.life">Blocked .lhr.life domain (should flag)</a><br/>
+        <a href="https://test.lhr.life">Another .lhr.life domain (should flag)</a><br/>
+        <a href="https://anything.lhr.life/path?key=value">.lhr.life with path (should flag)</a><br/>
+      </div>
+      
+      <div class="link-group">
+        <h3>Safe Links (Should Not Trigger Warning)</h3>
+        <a href="https://example.com">HTTPS example (should NOT flag)</a><br/>
+        <a href="https://github.com">GitHub (should NOT flag)</a><br/>
+        <a href="https://www.google.com">Google (should NOT flag)</a><br/>
+        <a href="https://microsoft.com">Microsoft (should NOT flag)</a><br/>
+        <a href="https://www.instagram.com">Instagram (should NOT flag)</a><br/>
+        <a href="https://blog.example.com">Normal subdomain (should NOT flag)</a><br/>
+        <a href="https://support.microsoft.com">Legitimate subdomain (should NOT flag)</a><br/>
+      </div>
+      
+      <div class="link-group dynamic-links">
+        <h3>Dynamic Links (Added via JavaScript)</h3>
+        <p>Click the button below to add a suspicious link dynamically:</p>
+        <button id="addLink">Add Suspicious Dynamic Link</button>
+        <div id="dynamicContainer"></div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('addLink').addEventListener('click', function() {
+        const container = document.getElementById('dynamicContainer');
+        const link = document.createElement('a');
+        link.href = 'http://dynamic-suspicious-link-example.com';
+        link.textContent = 'Dynamically Added Suspicious Link';
+        link.style.display = 'block';
+        link.style.marginTop = '10px';
+        container.appendChild(link);
+      });
+    </script>
+  </body>
+</html>

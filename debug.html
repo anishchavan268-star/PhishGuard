@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug PhishGuard</title>
+    <script src="heuristics.js"></script>
+</head>
+<body>
+    <h1>PhishGuard Debug Test</h1>
+    <script>
+        // Test URLs
+        const testUrls = [
+            "http://www.google.com@evil.com",
+            "https://www.google.com@evil.com",
+            "http://example.com",
+            "https://example.com"
+        ];
+        
+        testUrls.forEach(url => {
+            console.log("Testing URL:", url);
+            const result = window.PhishHeur.scoreUrl(url);
+            console.log("Result:", result);
+        });
+    </script>
+</body>
+</html>

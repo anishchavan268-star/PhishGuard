@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Test for PhishGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #555;
+        }
+        input, button {
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .url-list a {
+            display: block;
+            margin: 5px 0;
+            padding: 8px 12px;
+            background-color: #e0e0e0;
+            text-decoration: none;
+            color: #333;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .url-list a:hover {
+            background-color: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PhishGuard Navigation Test</h1>
+        
+        <div class="test-section">
+            <h3>Manual URL Entry Test</h3>
+            <p>Enter a URL in the address bar to test global interception:</p>
+            <input type="text" id="url-input" placeholder="https://example.com" style="width: 300px;">
+            <button onclick="testManualEntry()">Test Manual Entry</button>
+            <p><small>Note: This tests the extension's ability to intercept manually entered URLs</small></p>
+        </div>
+        
+        <div class="test-section">
+            <h3>Suspicious URLs (Should Trigger Warning)</h3>
+            <div class="url-list">
+                <a href="https://example.lhr.life">Test Link to Blocked Domain (.lhr.life)</a>
+                <a href="http://192.168.1.1/login">IP Address URL</a>
+                <a href="https://bit.ly/suspicious">URL Shortener</a>
+                <a href="http://www.google.com@evil.com">URL with @ Symbol</a>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Safe URLs (Should Not Trigger Warning)</h3>
+            <div class="url-list">
+                <a href="https://google.com">Google</a>
+                <a href="https://github.com">GitHub</a>
+                <a href="https://microsoft.com">Microsoft</a>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Paste Navigation Test</h3>
+            <p>Copy and paste this URL into your browser's address bar:</p>
+            <input type="text" value="https://example.lhr.life" readonly style="width: 300px;">
+            <p><small>This tests the extension's ability to intercept pasted URLs</small></p>
+        </div>
+    </div>
+
+    <script>
+        function testManualEntry() {
+            const url = document.getElementById('url-input').value;
+            if (url) {
+                // In a real scenario, you can't programmatically trigger address bar navigation
+                // This is just for demonstration
+                alert("In a real test, you would manually type or paste this URL in the browser's address bar:\n\n" + url);
+            } else {
+                alert("Please enter a URL first");
+            }
+        }
+    </script>
+</body>
+</html>

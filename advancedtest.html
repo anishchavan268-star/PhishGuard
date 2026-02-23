@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced PhishGuard Test</title>
+    <script src="heuristics.js"></script>
+</head>
+<body>
+    <h1>Advanced PhishGuard Test</h1>
+    <div id="results"></div>
+
+    <script>
+        // Test URLs with advanced phishing patterns
+        const testUrls = [
+            "https://1d4898d8d642df.lhr.life",
+            "https://get-unlimited-followers-for-instagram@1d4898d8d642df.lhr.life",
+            "https://23dedc7dbff95ec076227bf696b18656.serveo.net",
+            "https://get-unlimited-followers-for-instagram@23dedc7dbff95ec076227bf696b18656.serveo.net",
+            "https://blocked.lhr.life",
+            "https://test.lhr.life/path?key=value",
+            "https://example.com", // Safe URL for comparison
+            "https://subdomain.example.com" // Normal subdomain
+        ];
+        
+        const resultsDiv = document.getElementById('results');
+        
+        testUrls.forEach(url => {
+            const result = window.PhishHeur.scoreUrl(url);
+            const div = document.createElement('div');
+            div.innerHTML = `
+                <h3>${url}</h3>
+                <p>Score: ${result.score}</p>
+                <p>Reasons: ${result.reasons.join(', ') || 'None'}</p>
+                <hr>
+            `;
+            resultsDiv.appendChild(div);
+        });
+    </script>
+</body>
+</html>

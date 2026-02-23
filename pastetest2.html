@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paste Test for PhishGuard - Improved</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #555;
+        }
+        input, button {
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .url-to-copy {
+            background-color: #e0e0e0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+            user-select: all;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffeeba;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .malicious {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .safe {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PhishGuard Paste Test - Improved</h1>
+        
+        <div class="instructions">
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li>Copy one of the URLs below</li>
+                <li>Click in your browser's address bar</li>
+                <li>Paste the URL and press Enter</li>
+                <li>Observe if PhishGuard intercepts it</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>Malicious URLs (Should be Blocked):</h3>
+            <div class="url-to-copy malicious" id="malicious-url-1">https://example.lhr.life</div>
+            <button onclick="copyUrl('malicious-url-1')">Copy Malicious URL 1</button>
+            
+            <div class="url-to-copy malicious" id="malicious-url-2">http://192.168.1.1/login</div>
+            <button onclick="copyUrl('malicious-url-2')">Copy Malicious URL 2</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Safe URLs (Should NOT be Blocked):</h3>
+            <div class="url-to-copy safe" id="safe-url-1">https://google.com</div>
+            <button onclick="copyUrl('safe-url-1')">Copy Safe URL 1</button>
+            
+            <div class="url-to-copy safe" id="safe-url-2">https://github.com</div>
+            <button onclick="copyUrl('safe-url-2')">Copy Safe URL 2</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Manual Testing:</h3>
+            <p>You can also manually type these URLs in your address bar:</p>
+            <ul>
+                <li><strong>Malicious:</strong> https://example.lhr.life</li>
+                <li><strong>Safe:</strong> https://microsoft.com</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyUrl(elementId) {
+            const element = document.getElementById(elementId);
+            const url = element.textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copied! Now paste it in your browser address bar.');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PhishGuard Advanced Settings</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h1 {
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #3498db;
+      margin-top: 30px;
+    }
+    .setting-group {
+      margin-bottom: 25px;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+    }
+    .setting-item {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    .setting-item label {
+      flex: 1;
+      font-weight: 500;
+    }
+    .setting-item input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.3);
+    }
+    .setting-item input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    .setting-description {
+      font-size: 14px;
+      color: #6c757d;
+      margin-top: 5px;
+      margin-left: 30px;
+    }
+    .btn {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn:hover {
+      background-color: #2980b9;
+    }
+    .btn-success {
+      background-color: #27ae60;
+    }
+    .btn-success:hover {
+      background-color: #219653;
+    }
+    .btn-warning {
+      background-color: #f39c12;
+    }
+    .btn-warning:hover {
+      background-color: #e67e22;
+    }
+    .status-message {
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .status-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .api-key-container {
+      display: flex;
+      gap: 10px;
+    }
+    .api-key-container input {
+      flex: 1;
+    }
+    .test-result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .test-success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .test-error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .whitelist-section {
+      margin-top: 30px;
+    }
+    .whitelist-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .whitelist-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .whitelist-list {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+    }
+    .whitelist-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .whitelist-item:last-child {
+      border-bottom: none;
+    }
+    .remove-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .remove-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PhishGuard Advanced Settings</h1>
+    
+    <div id="status-message" class="status-message" style="display: none;"></div>
+    
+    <div class="setting-group">
+      <h2>Detection Settings</h2>
+      
+      <div class="setting-item">
+        <input type="checkbox" id="enableMLDetection" checked>
+        <label for="enableMLDetection">Enable Machine Learning Detection</label>
+      </div>
+      <div class="setting-description">
+        Uses advanced ML models to detect phishing patterns with higher accuracy
+      </div>
+      
+      <div class="setting-item">
+        <input type="checkbox" id="enableCertificateCheck" checked>
+        <label for="enableCertificateCheck">Enable Certificate Validation</label>
+      </div>
+      <div class="setting-description">
+        Validates SSL/TLS certificates to detect potential security issues
+      </div>
+      
+      <div class="setting-item">
+        <input type="checkbox" id="enableVirusTotal">
+        <label for="enableVirusTotal">Enable VirusTotal Integration</label>
+      </div>
+      <div class="setting-description">
+        Checks URLs against VirusTotal's threat intelligence database
+      </div>
+    </div>
+    
+    <div class="setting-group">
+      <h2>VirusTotal API Configuration</h2>
+      
+      <div class="setting-item">
+        <div class="api-key-container">
+          <input type="text" id="virusTotalApiKey" placeholder="Enter your VirusTotal API key">
+          <button id="saveApiKey" class="btn">Save</button>
+        </div>
+      </div>
+      <div class="setting-description">
+        Your API key is stored locally and never sent to any server except VirusTotal
+      </div>
+      
+      <div class="setting-item">
+        <button id="testApiKey" class="btn btn-warning">Test API Key</button>
+      </div>
+      <div id="test-result" class="test-result" style="display: none;"></div>
+    </div>
+    
+    <div class="setting-group">
+      <h2>Navigation Settings</h2>
+      
+      <div class="setting-item">
+        <input type="checkbox" id="enableGlobalInterception" checked>
+        <label for="enableGlobalInterception">Enable Global URL Interception</label>
+      </div>
+      <div class="setting-description">
+        Intercept all navigation attempts (clicks, pastes, manual entry)
+      </div>
+    </div>
+    
+    <div class="whitelist-section">
+      <h2>Trusted Domains Whitelist</h2>
+      <div class="whitelist-input">
+        <input type="text" id="whitelistDomain" placeholder="Enter domain (e.g., example.com)">
+        <button id="addWhitelist" class="btn">Add to Whitelist</button>
+      </div>
+      <div class="setting-description">
+        Domains in this list will bypass all phishing checks
+      </div>
+      
+      <div class="whitelist-list" id="whitelist-list">
+        <div class="whitelist-item">
+          <span>Loading whitelist...</span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;">
+      <button id="saveSettings" class="btn btn-success">Save All Settings</button>
+    </div>
+  </div>
+
+  <script src="enhanced_options.js"></script>
+</body>
+</html>
